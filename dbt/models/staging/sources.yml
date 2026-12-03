@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: youtube_trending
+        description: "Réponse brute de l'API YouTube, une ligne par vidéo, par jour et par pays."

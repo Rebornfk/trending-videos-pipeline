@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: fct_video_daily
+    description: "Table de faits : une ligne par vidéo, par jour et par pays, avec l'engagement et la croissance des vues."
+    columns:
+      - name: video_id
+        data_tests: [not_null]
+      - name: engagement_rate
+        description: "(likes + commentaires) / vues"
+      - name: category_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('youtube_categories')
+                field: category_id
+              config:
+                severity: warn
+
+  - name: dim_video
+    description: "Dimension vidéo : infos les plus récentes et parcours dans les tendances."
+    columns:
+      - name: video_id
+        data_tests: [not_null]
+      - name: days_in_trending
+        data_tests: [not_null]
+
+  - name: mart_niche_kpis
+    description: "KPIs par niche, par jour et par pays."
+    columns:
+      - name: niche
+        data_tests: [not_null]
+      - name: nb_videos
+        data_tests: [not_null]

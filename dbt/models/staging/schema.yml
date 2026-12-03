@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: stg_youtube__trending
+    description: "Données brutes nettoyées : une ligne par vidéo, par jour et par pays, avec des types corrects."
+    columns:
+      - name: video_id
+        data_tests: [not_null]
+      - name: snapshot_date
+        data_tests: [not_null]
+      - name: view_count
+        description: "Nombre de vues au moment de la collecte."
+        data_tests: [not_null]

@@ -1,0 +1,8 @@
+version: 2
+
+seeds:
+  - name: youtube_categories
+    description: "Correspondance entre l'identifiant de catégorie YouTube et son nom (notre « niche »)."
+    columns:
+      - name: category_id
+        data_tests: [unique, not_null]
